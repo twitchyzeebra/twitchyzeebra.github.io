@@ -1,0 +1,1 @@
+Style Prompt: 185 bpm, hyperpop, nitecore, glimmer pop, gothic pipe organ, euphoric synth, female vocals, chaotic, theatrical, heavy bass, bubbly

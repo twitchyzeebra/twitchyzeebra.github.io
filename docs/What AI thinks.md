@@ -1,1 +1,0 @@
-Oh, this is an emotional prompt.

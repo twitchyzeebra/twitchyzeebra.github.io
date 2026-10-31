@@ -1,240 +1,84 @@
 {
   "version": 1,
   "viewport": {
-    "x": -1355.3326205805165,
-    "y": 510.4506513131615,
-    "zoom": 2.1170000166126663
+    "x": 688.0744781099279,
+    "y": 610.8342050007525,
+    "zoom": 0.9999999999999988
   },
   "nodes": [
     {
-      "id": "3cbfe3f0-bb2f-4c8e-8d2f-6a001e295f1d",
+      "id": "75957ed1-267e-44fc-8f31-bf6ecefb007b",
       "type": "document",
-      "title": "The error",
-      "x": 47.107845925656534,
-      "y": -233.04571488488767,
+      "title": "Double Normified Glimmer Pop",
+      "x": 68.33503899456565,
+      "y": -347.69606802002056,
       "width": 280.0,
       "height": 180.0,
-      "filename": "docs/The error.md",
-      "links": []
-    },
-    {
-      "id": "0d440b1c-4950-432b-967b-379482573cd9",
-      "type": "chat",
-      "title": "Blue Water",
-      "x": 27.294219000327793,
-      "y": 41.06777204419116,
-      "width": 320.0,
-      "height": 200.0,
-      "filename": "chats/Blue Water.md",
-      "links": []
-    },
-    {
-      "id": "9b0af1b7-ed53-4e61-b4ae-9a6b8d354c84",
-      "type": "document",
-      "title": "What AI thinks",
-      "x": -341.00786023274645,
-      "y": 26.76219644644027,
-      "width": 307.8840218254788,
-      "height": 247.38638607824043,
-      "filename": "docs/What AI thinks.md",
-      "links": []
-    },
-    {
-      "id": "0bd4fd0b-cef3-445c-8499-8ca5d8eb1c99",
-      "type": "document",
-      "title": "Cluakwafina - Name For Chicken, or any cluaky being.",
-      "x": -483.734902551036,
-      "y": 294.09643040875125,
-      "width": 461.24614186561223,
-      "height": 80.0,
-      "filename": "docs/Cluakwafina - Name For Chicken, or any cluaky being..md",
-      "links": []
-    },
-    {
-      "id": "65d7d388-e47c-40a8-8196-a1396e470fe9",
-      "type": "chat",
-      "title": "THings",
-      "x": 28.44905466953721,
-      "y": 267.4740579454434,
-      "width": 320.0,
-      "height": 200.0,
-      "filename": "chats/THings.md",
-      "links": []
-    },
-    {
-      "id": "8b233d99-0678-4ead-a824-6d2444c2f49e",
-      "type": "chat",
-      "title": "Freedom From Tyranny",
-      "x": 381.4634081220912,
-      "y": 141.1552218580813,
-      "width": 320.0,
-      "height": 200.0,
-      "filename": "chats/Freedom From Tyranny.md",
-      "links": [],
-      "modelSystemId": "cac7e637-2623-4ecd-a6f8-db5bd8d0b86f"
-    },
-    {
-      "id": "1ee3461c-367c-4bbe-b0ae-f46443e51f4d",
-      "type": "document",
-      "title": "Space v3 - Geminified",
-      "x": -359.4663314343468,
-      "y": -530.7588888525686,
-      "width": 280.0,
-      "height": 180.0,
-      "filename": "docs/Space v3 - Geminified.md",
-      "links": [],
-      "systemPrompt": true
-    },
-    {
-      "id": "48f765fd-3816-4c3b-8563-9aeb4b850b97",
-      "type": "document",
-      "title": "Space v3",
-      "x": -686.9775206962876,
-      "y": -304.7248873996449,
-      "width": 280.0,
-      "height": 180.0,
-      "filename": "docs/Space v3.md",
-      "links": [],
-      "systemPrompt": true
-    },
-    {
-      "id": "12ee1ab7-bae6-4629-9bae-507cc5dfa077",
-      "type": "image",
-      "title": "System Prompt Land",
-      "x": -359.7506896158088,
-      "y": -244.16709167142065,
-      "width": 320.0,
-      "height": 213.33333333333337,
-      "filename": "images/93e968e6-3773-482a-a90c-8884bfd4281a.png",
-      "links": []
-    },
-    {
-      "id": "944e94b9-f97f-41bb-97bf-b2016aee2202",
-      "type": "chat",
-      "title": "ADHD vs Flinching",
-      "x": 36.714055327808566,
-      "y": -496.29704606767945,
-      "width": 320.0,
-      "height": 200.0,
-      "filename": "chats/ADHD vs Flinching.md",
-      "links": [],
-      "modelSystemId": "cac7e637-2623-4ecd-a6f8-db5bd8d0b86f"
-    },
-    {
-      "id": "a6d9cb2d-831b-42e9-bbc3-9289c1bbdaa0",
-      "type": "chat",
-      "title": "Confluate ADHD and Flinching at things that cause pain, mentally and physically",
-      "x": 387.7795998492952,
-      "y": -506.2963189474906,
-      "width": 320.0,
-      "height": 200.0,
-      "filename": "chats/Confluate ADHD and Flinching at things that cause pain, mentally and physically.md",
-      "links": [],
-      "modelSystemId": "cac7e637-2623-4ecd-a6f8-db5bd8d0b86f"
-    },
-    {
-      "id": "fd60933e-19ff-4b89-89bf-6c4f4c333437",
-      "type": "chat",
-      "title": "To Push A Diagnosis",
-      "x": 723.9434172985525,
-      "y": 217.9038715824335,
-      "width": 320.0,
-      "height": 200.0,
-      "filename": "chats/To Push A Diagnosis.md",
-      "links": [],
-      "modelSystemId": "cac7e637-2623-4ecd-a6f8-db5bd8d0b86f"
-    },
-    {
-      "id": "b510f8c6-4500-406a-b517-3794b7571ede",
-      "type": "chat",
-      "title": "Pointing",
-      "x": 40.61642251011415,
-      "y": -744.0694587307139,
-      "width": 320.0,
-      "height": 200.0,
-      "filename": "chats/Pointing.md",
-      "links": [],
-      "modelSystemId": "cac7e637-2623-4ecd-a6f8-db5bd8d0b86f"
-    },
-    {
-      "id": "73770ab7-0fcc-4e4c-8ccc-e65c55b53a81",
-      "type": "chat",
-      "title": "Listener",
-      "x": -375.5956099593683,
-      "y": -769.2147802603721,
-      "width": 320.0,
-      "height": 200.0,
-      "filename": "chats/Listener.md",
-      "links": [],
-      "modelSystemId": "cac7e637-2623-4ecd-a6f8-db5bd8d0b86f"
-    },
-    {
-      "id": "34aee4f5-048f-4672-a691-cc598ff84591",
-      "type": "chat",
-      "title": "State",
-      "x": 743.5273468162939,
-      "y": -728.0804181488929,
-      "width": 320.0,
-      "height": 200.0,
-      "filename": "chats/State.md",
+      "filename": "docs/Double Normified Glimmer Pop.md",
       "links": [
-        "abbe77b5-fc49-4a37-9904-26050755ac7d"
-      ],
-      "modelSystemId": "cac7e637-2623-4ecd-a6f8-db5bd8d0b86f"
+        "f4615c56-cd30-4114-b2cf-792e0f89e5cb"
+      ]
     },
     {
-      "id": "abbe77b5-fc49-4a37-9904-26050755ac7d",
+      "id": "1063af4a-eed1-4016-8ef0-718791a84f89",
+      "type": "image",
+      "title": "Glimmer Pop Double Normified",
+      "x": 84.46264903776985,
+      "y": -157.21507129999767,
+      "width": 145.7248635907575,
+      "height": 145.7248635907575,
+      "filename": "images/Double Normified Glimmer Pop.png",
+      "links": []
+    },
+    {
+      "id": "f4615c56-cd30-4114-b2cf-792e0f89e5cb",
+      "type": "song",
+      "title": "Double Normified Glimmer Pop",
+      "x": 251.3430634129419,
+      "y": -134.85161906280382,
+      "width": 280.0,
+      "height": 110.0,
+      "filename": "music/Double Normified Glimmer Pop.wav",
+      "links": [
+        "1063af4a-eed1-4016-8ef0-718791a84f89"
+      ]
+    },
+    {
+      "id": "261d5e29-82a2-4b6d-a671-944daa7ee1a8",
       "type": "document",
-      "title": "Frame Theory",
-      "x": 1132.17270591112,
-      "y": -560.9809572600002,
+      "title": "Praise Be Delulu",
+      "x": -376.4940244480696,
+      "y": -349.90243551831924,
       "width": 280.0,
       "height": 180.0,
-      "filename": "docs/Frame Theory.md",
+      "filename": "docs/Praise Be Delulu.md",
       "links": []
     },
     {
-      "id": "7a4afd88-b4de-4278-b8b0-1475f272683d",
-      "type": "document",
-      "title": "Everyone is Stupid",
-      "x": 1283.6718302061895,
-      "y": -347.0381977511982,
+      "id": "09cfbf3d-4066-428a-b6d1-70bacc2c2c13",
+      "type": "image",
+      "title": "Praise Be Delulu",
+      "x": -519.9042591163507,
+      "y": -156.41631837050664,
+      "width": 157.3432060180403,
+      "height": 143.79154269484016,
+      "filename": "images/Neon Delulu Cathedral of Adoration.png",
+      "links": []
+    },
+    {
+      "id": "7e686af4-d2f9-4349-a608-e02db5e88155",
+      "type": "song",
+      "title": "Praise Be Delulu",
+      "x": -320.91249624467173,
+      "y": -125.25907089143594,
       "width": 280.0,
-      "height": 180.0,
-      "filename": "docs/Everyone is Stupid.md",
-      "links": []
-    },
-    {
-      "id": "f48cfce5-3971-446d-b8cf-0c4a0676bc76",
-      "type": "chat",
-      "title": "Chat AI hello",
-      "x": 1666.89356883227,
-      "y": -240.17816726325816,
-      "width": 320.0,
-      "height": 200.0,
-      "filename": "chats/Chat AI hello.md",
-      "links": [],
-      "modelSystemId": "cac7e637-2623-4ecd-a6f8-db5bd8d0b86f"
-    },
-    {
-      "id": "4792d1c4-52af-4e1a-a8f7-95baf1ade923",
-      "type": "chat",
-      "title": "Hey",
-      "x": 708.4402583168098,
-      "y": -158.56534768923416,
-      "width": 320.0,
-      "height": 200.0,
-      "filename": "chats/Hey.md",
-      "links": []
+      "height": 110.0,
+      "filename": "music/Praise Be Delulu.wav",
+      "links": [
+        "09cfbf3d-4066-428a-b6d1-70bacc2c2c13",
+        "261d5e29-82a2-4b6d-a671-944daa7ee1a8"
+      ]
     }
   ],
-  "modelSystems": [
-    {
-      "id": "cac7e637-2623-4ecd-a6f8-db5bd8d0b86f",
-      "name": "Space v3",
-      "provider": "anthropic",
-      "model": "claude-fable-5",
-      "systemPromptNodeId": "48f765fd-3816-4c3b-8563-9aeb4b850b97"
-    }
-  ]
+  "modelSystems": []
 }
