@@ -1,0 +1,10 @@
+{
+  "name": "aurelia-suno-music-vault",
+  "version": "1.0.0",
+  "description": "Personal Suno AI Music Vault — Static GitHub Pages Audio Gallery & Local Per-Song JSON Sync Workflow",
+  "private": true,
+  "scripts": {
+    "sync": "node sync-songs.js",
+    "sync:force": "node sync-songs.js --refresh-durations"
+  }
+}
