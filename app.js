@@ -101,8 +101,7 @@ function showError(msg) {
 
 function updateUI() {
   const playing = !audio.paused;
-  $('playIcon').hidden = playing;
-  $('pauseIcon').hidden = !playing;
+  $('playBtn').classList.toggle('is-playing', playing);
   $('playBtn').setAttribute('aria-label', playing ? 'Pause' : 'Play');
   cards.forEach((card, i) => {
     card.classList.toggle('is-active', i === current);
@@ -122,6 +121,17 @@ $('prevBtn').addEventListener('click', () => {
   else playSong(current - 1);
 });
 $('nextBtn').addEventListener('click', () => playSong(current + 1));
+
+// Auto replay: loop the current track instead of advancing (remembered between visits)
+function setRepeat(on) {
+  audio.loop = on;
+  const btn = $('repeatBtn');
+  btn.classList.toggle('is-on', on);
+  btn.setAttribute('aria-pressed', on);
+  btn.title = `Auto replay: ${on ? 'on' : 'off'}`;
+  try { localStorage.setItem('autoReplay', on ? '1' : '0'); } catch {}
+}
+$('repeatBtn').addEventListener('click', () => setRepeat(!audio.loop));
 
 audio.addEventListener('play', updateUI);
 audio.addEventListener('pause', updateUI);
@@ -159,6 +169,7 @@ document.addEventListener('keydown', (e) => {
 
 /* ---------- Init ---------- */
 audio.volume = volume.value;
+try { setRepeat(localStorage.getItem('autoReplay') === '1'); } catch { setRepeat(false); }
 setRangeFill(volume);
 setRangeFill(seek);
 renderGrid();

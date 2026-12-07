@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AURELIA // Music Vault</title>
-  <meta name="description" content="A personal collection of Suno AI tracks." />
+  <title>Delusha's Lair</title>
+  <meta name="description" content="A personal collection of generated music." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -13,8 +13,8 @@
 <body>
   <header class="site-header">
     <div class="container">
-      <p class="kicker">Personal Archive // Suno AI</p>
-      <h1 class="title">AURELIA <span>Music Vault</span></h1>
+      <p class="kicker">Archive // Generated Music</p>
+      <h1 class="title">Delusha's <span>Lair</span></h1>
     </div>
   </header>
 
@@ -36,11 +36,14 @@
           <svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg>
         </button>
         <button type="button" id="playBtn" class="play-btn" aria-label="Play">
-          <svg id="playIcon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-          <svg id="pauseIcon" viewBox="0 0 24 24" hidden><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+          <svg class="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          <svg class="i-pause" viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
         </button>
         <button type="button" id="nextBtn" class="icon-btn" aria-label="Next track">
           <svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg>
+        </button>
+        <button type="button" id="repeatBtn" class="icon-btn repeat-btn" aria-label="Auto replay" aria-pressed="false" title="Auto replay: off">
+          <svg viewBox="0 0 24 24"><path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4zm-4-2V9h-1l-2 1v1h1.5v4H13z"/></svg>
         </button>
       </div>
       <div class="timeline">
