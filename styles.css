@@ -203,6 +203,76 @@ svg { width: 100%; height: 100%; fill: currentColor; }
 .download-btn:hover { background: var(--gold); color: #111; }
 .download-btn.is-disabled { opacity: 0.35; pointer-events: none; }
 
+.icon-btn:disabled { opacity: 0.35; cursor: default; }
+.icon-btn:disabled:hover { color: var(--text-dim); }
+.lyrics-btn.is-on { color: var(--gold); }
+
+/* ---------- Lyrics panel ---------- */
+.lyrics-panel {
+  position: fixed;
+  right: 20px;
+  bottom: calc(var(--player-h) + 16px);
+  width: min(420px, 100% - 40px);
+  max-height: calc(100vh - var(--player-h) - 36px);
+  max-height: calc(100dvh - var(--player-h) - 36px);
+  display: flex;
+  flex-direction: column;
+  background: rgba(18, 20, 27, 0.96);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--gold-line);
+  border-radius: 14px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+  z-index: 9;
+  animation: lyrics-in 0.2s ease-out;
+}
+@keyframes lyrics-in {
+  from { opacity: 0; transform: translateY(12px); }
+}
+
+.lyrics-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 16px 12px 22px;
+  border-bottom: 1px solid var(--gold-line);
+}
+.lyrics-heading { min-width: 0; }
+.lyrics-heading .kicker { margin-bottom: 2px; }
+.lyrics-title {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--gold-bright);
+}
+
+.lyrics-body {
+  overflow-y: auto;
+  padding: 8px 22px 24px;
+  text-align: center;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--gold-line) transparent;
+}
+.lyrics-section {
+  margin: 22px 0 8px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.lyrics-line { font-size: 1rem; line-height: 1.55; }
+.lyrics-line.is-translation {
+  margin-bottom: 6px;
+  font-size: 0.85rem;
+  font-style: italic;
+  color: var(--text-dim);
+}
+.lyrics-gap { height: 14px; }
+.lyrics-message { padding-top: 16px; color: var(--text-dim); font-style: italic; }
+
 /* ---------- Range sliders ---------- */
 input[type='range'] {
   --fill: 0%;
@@ -240,5 +310,6 @@ input[type='range']::-moz-range-thumb {
   }
   .player-center { grid-column: 1 / -1; grid-row: 2; }
   #volume { display: none; }
+  .lyrics-panel { left: 12px; right: 12px; width: auto; bottom: calc(var(--player-h) + 12px); }
   .song-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 16px; }
 }

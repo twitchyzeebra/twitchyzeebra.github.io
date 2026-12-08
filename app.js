@@ -3,11 +3,17 @@
  *
  * To add a song: drop the audio + cover into the songs/ folder,
  * then add a line to the SONGS list below.
+ *
+ * Lyrics (optional): add  lyrics: 'songs/Name.txt'  (or .json) to a song.
+ *   .txt  — plain text. [Verse] / [Chorus] lines become section headings,
+ *           lines wrapped in (parentheses) are shown as translations.
+ *   .json — a string, an array of lines, or { "lyrics": string | [lines] }.
  */
 const SONGS = [
   { title: "Cute Villainess's Fiery Anthem", audio: "songs/Cute Villainess's Fiery Anthem.mp3", cover: "songs/Cute Villainess's Fiery Anthem.png" },
   { title: 'Degenerate Grace',               audio: 'songs/Degenerate Grace.mp3',               cover: 'songs/Degenerate Grace.jpg' },
   { title: 'Vicious Murlocks',               audio: 'songs/Vicious Murlocks.mp3',               cover: 'songs/Vicious Murlocks.jpg' },
+  { title: 'Bow Before Your Queen',          audio: 'songs/Bow Before Your Queen.mp3',          cover: 'songs/Bow Before Your Queen.jpg', lyrics: 'songs/Bow Before Your Queen.txt' },
 ];
 
 const $ = (id) => document.getElementById(id);
@@ -87,6 +93,7 @@ function playSong(i) {
 
   document.title = `${song.title} // AURELIA`;
   updateUI();
+  updateLyrics();
 }
 
 function togglePlay() {
@@ -108,6 +115,92 @@ function updateUI() {
     card.classList.toggle('is-active', i === current);
     card.classList.toggle('is-playing', i === current && playing);
   });
+}
+
+/* ---------- Lyrics ---------- */
+const lyricsPanel = $('lyricsPanel');
+const lyricsBody = $('lyricsBody');
+const lyricsBtn = $('lyricsBtn');
+const lyricsCache = new Map(); // path -> Promise<string>
+
+function loadLyrics(path) {
+  if (!lyricsCache.has(path)) {
+    // Fetch the live file; fall back to the copy in lyrics.js (needed when opened from disk).
+    const request = fetch(url(path))
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return path.toLowerCase().endsWith('.json') ? res.json().then(lyricsFromJson) : res.text();
+      })
+      .catch((err) => {
+        const embedded = window.LYRICS?.[path];
+        if (typeof embedded === 'string') return embedded;
+        throw err;
+      });
+    request.catch(() => lyricsCache.delete(path)); // allow a retry later
+    lyricsCache.set(path, request);
+  }
+  return lyricsCache.get(path);
+}
+
+// JSON may be a string, an array of lines, or { "lyrics": string | [lines] }
+function lyricsFromJson(data) {
+  if (data && typeof data === 'object' && !Array.isArray(data)) data = data.lyrics;
+  if (Array.isArray(data)) return data.join('\n');
+  if (typeof data === 'string') return data;
+  throw new Error('unrecognised lyrics JSON');
+}
+
+function lyricsMessage(text) {
+  const p = document.createElement('p');
+  p.className = 'lyrics-message';
+  p.textContent = text;
+  lyricsBody.replaceChildren(p);
+}
+
+function renderLyrics(text) {
+  const nodes = [];
+  for (const raw of text.replace(/\r\n?/g, '\n').trim().split('\n')) {
+    const line = raw.trim();
+    const el = document.createElement('div');
+    const section = line.match(/^\[(.+)\]$/);
+    if (!line) {
+      el.className = 'lyrics-gap';
+    } else if (section) {
+      el.className = 'lyrics-section';
+      el.textContent = section[1];
+    } else {
+      el.className = /^\(.*\)$/.test(line) ? 'lyrics-line is-translation' : 'lyrics-line';
+      el.textContent = line;
+    }
+    nodes.push(el);
+  }
+  lyricsBody.replaceChildren(...nodes);
+  lyricsBody.scrollTop = 0;
+}
+
+// Sync the lyrics button + panel with the current song
+function updateLyrics() {
+  const song = SONGS[current];
+  const open = !lyricsPanel.hidden;
+  lyricsBtn.disabled = !song?.lyrics && !open;
+  lyricsBtn.classList.toggle('is-on', open);
+  lyricsBtn.setAttribute('aria-expanded', open);
+  if (!open) return;
+
+  $('lyricsTitle').textContent = song ? song.title : '';
+  if (!song?.lyrics) return lyricsMessage('No lyrics for this song.');
+
+  const path = song.lyrics;
+  const stillCurrent = () => !lyricsPanel.hidden && SONGS[current]?.lyrics === path;
+  lyricsMessage('Loading…');
+  loadLyrics(path)
+    .then((text) => stillCurrent() && renderLyrics(text))
+    .catch((err) => stillCurrent() && lyricsMessage(`Couldn't load lyrics (${err.message}).`));
+}
+
+function setLyricsOpen(open) {
+  lyricsPanel.hidden = !open;
+  updateLyrics();
 }
 
 function setRangeFill(input) {
@@ -133,6 +226,12 @@ function setRepeat(on) {
   try { localStorage.setItem('autoReplay', on ? '1' : '0'); } catch {}
 }
 $('repeatBtn').addEventListener('click', () => setRepeat(!audio.loop));
+
+lyricsBtn.addEventListener('click', () => setLyricsOpen(lyricsPanel.hidden));
+$('lyricsClose').addEventListener('click', () => setLyricsOpen(false));
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && !lyricsPanel.hidden) setLyricsOpen(false);
+});
 
 audio.addEventListener('play', updateUI);
 audio.addEventListener('pause', updateUI);
