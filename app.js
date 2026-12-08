@@ -10,10 +10,10 @@
  *   .json — a string, an array of lines, or { "lyrics": string | [lines] }.
  */
 const SONGS = [
-  { title: "Cute Villainess's Fiery Anthem", audio: "songs/Cute Villainess's Fiery Anthem.mp3", cover: "songs/Cute Villainess's Fiery Anthem.png" },
-  { title: 'Degenerate Grace',               audio: 'songs/Degenerate Grace.mp3',               cover: 'songs/Degenerate Grace.jpg' },
+  { title: "Cute Villainess's Fiery Anthem", audio: "songs/Cute Villainess's Fiery Anthem.mp3", cover: "songs/Cute Villainess's Fiery Anthem.png", lyrics: "songs/Cute Villainess's Fiery Anthem.txt" },
+  { title: 'Degenerate Grace',               audio: 'songs/Degenerate Grace.mp3',               cover: 'songs/Degenerate Grace.jpg',               lyrics: 'songs/Degenerate Grace.txt' },
   { title: 'Vicious Murlocks',               audio: 'songs/Vicious Murlocks.mp3',               cover: 'songs/Vicious Murlocks.jpg' },
-  { title: 'Bow Before Your Queen',          audio: 'songs/Bow Before Your Queen.mp3',          cover: 'songs/Bow Before Your Queen.jpg', lyrics: 'songs/Bow Before Your Queen.txt' },
+  { title: 'Bow Before Your Queen',          audio: 'songs/Bow Before Your Queen.mp3',          cover: 'songs/Bow Before Your Queen.jpg',          lyrics: 'songs/Bow Before Your Queen.txt' },
 ];
 
 const $ = (id) => document.getElementById(id);
