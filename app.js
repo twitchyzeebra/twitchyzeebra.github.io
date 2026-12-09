@@ -15,6 +15,9 @@ const SONGS = [
   { title: 'Vicious Murlocks',               audio: 'songs/Vicious Murlocks.mp3',               cover: 'songs/Vicious Murlocks.jpg' },
   { title: 'Bow Before Your Queen',          audio: 'songs/Bow Before Your Queen.mp3',          cover: 'songs/Bow Before Your Queen.jpg',          lyrics: 'songs/Bow Before Your Queen.txt' },
   { title: 'Vibe Monster',                   audio: 'songs/Vibe Monster.mp3',                   cover: 'songs/Vibe Monster.jpg',                   lyrics: 'songs/Vibe Monster.txt' },
+  { title: 'Begone Foul Vices',              audio: 'songs/Begone Foul Vices.mp3',              cover: 'songs/Begone Foul Vices.jpg',              lyrics: 'songs/Begone Foul Vices.txt' },
+  { title: 'Code Brown',                     audio: 'songs/Code Brown.mp3',                     cover: 'songs/Code Brown.jpg',                     lyrics: 'songs/Code Brown.txt' },
+  { title: 'Junky Without A Vice',           audio: 'songs/Junky Without A Vice.mp3',           cover: 'songs/Junky Without A Vice.jpg',           lyrics: 'songs/Junky Without A Vice.txt' },
 ];
 
 const $ = (id) => document.getElementById(id);
