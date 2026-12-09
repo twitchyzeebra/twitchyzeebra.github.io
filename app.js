@@ -14,6 +14,7 @@ const SONGS = [
   { title: 'Degenerate Grace',               audio: 'songs/Degenerate Grace.mp3',               cover: 'songs/Degenerate Grace.jpg',               lyrics: 'songs/Degenerate Grace.txt' },
   { title: 'Vicious Murlocks',               audio: 'songs/Vicious Murlocks.mp3',               cover: 'songs/Vicious Murlocks.jpg' },
   { title: 'Bow Before Your Queen',          audio: 'songs/Bow Before Your Queen.mp3',          cover: 'songs/Bow Before Your Queen.jpg',          lyrics: 'songs/Bow Before Your Queen.txt' },
+  { title: 'Vibe Monster',                   audio: 'songs/Vibe Monster.mp3',                   cover: 'songs/Vibe Monster.jpg',                   lyrics: 'songs/Vibe Monster.txt' },
 ];
 
 const $ = (id) => document.getElementById(id);
