@@ -8,16 +8,22 @@
  *   .txt  — plain text. [Verse] / [Chorus] lines become section headings,
  *           lines wrapped in (parentheses) are shown as translations.
  *   .json — a string, an array of lines, or { "lyrics": string | [lines] }.
+ *
+ * Tags (optional): add  tags: ['Rock', 'Japanese']  to a song. Every tag used
+ * gets a filter button above the grid. update-songs.js keeps tags intact.
+ *
+ * Favorites and hidden songs are per visitor, saved in their browser (localStorage).
  */
 const SONGS = [
-  { title: "Cute Villainess's Fiery Anthem", audio: "songs/Cute Villainess's Fiery Anthem.mp3", cover: "songs/Cute Villainess's Fiery Anthem.png", lyrics: "songs/Cute Villainess's Fiery Anthem.txt" },
-  { title: 'Degenerate Grace',               audio: 'songs/Degenerate Grace.mp3',               cover: 'songs/Degenerate Grace.jpg',               lyrics: 'songs/Degenerate Grace.txt' },
+  { title: "Cute Villainess's Fiery Anthem", audio: "songs/Cute Villainess's Fiery Anthem.mp3", cover: "songs/Cute Villainess's Fiery Anthem.png", lyrics: "songs/Cute Villainess's Fiery Anthem.txt", tags: ['Villainess', 'Comedy'] },
+  { title: 'Degenerate Grace',               audio: 'songs/Degenerate Grace.mp3',               cover: 'songs/Degenerate Grace.jpg',               lyrics: 'songs/Degenerate Grace.txt',               tags: ['Electronic'] },
   { title: 'Vicious Murlocks',               audio: 'songs/Vicious Murlocks.mp3',               cover: 'songs/Vicious Murlocks.jpg' },
-  { title: 'Bow Before Your Queen',          audio: 'songs/Bow Before Your Queen.mp3',          cover: 'songs/Bow Before Your Queen.jpg',          lyrics: 'songs/Bow Before Your Queen.txt' },
-  { title: 'Vibe Monster',                   audio: 'songs/Vibe Monster.mp3',                   cover: 'songs/Vibe Monster.jpg',                   lyrics: 'songs/Vibe Monster.txt' },
-  { title: 'Begone Foul Vices',              audio: 'songs/Begone Foul Vices.mp3',              cover: 'songs/Begone Foul Vices.jpg',              lyrics: 'songs/Begone Foul Vices.txt' },
-  { title: 'Code Brown',                     audio: 'songs/Code Brown.mp3',                     cover: 'songs/Code Brown.jpg',                     lyrics: 'songs/Code Brown.txt' },
-  { title: 'Junky Without A Vice',           audio: 'songs/Junky Without A Vice.mp3',           cover: 'songs/Junky Without A Vice.jpg',           lyrics: 'songs/Junky Without A Vice.txt' },
+  { title: 'Bow Before Your Queen',          audio: 'songs/Bow Before Your Queen.mp3',          cover: 'songs/Bow Before Your Queen.jpg',          lyrics: 'songs/Bow Before Your Queen.txt',          tags: ['Villainess', 'Japanese'] },
+  { title: 'Vibe Monster',                   audio: 'songs/Vibe Monster.mp3',                   cover: 'songs/Vibe Monster.jpg',                   lyrics: 'songs/Vibe Monster.txt',                   tags: ['Introspective'] },
+  { title: 'Begone Foul Vices',              audio: 'songs/Begone Foul Vices.mp3',              cover: 'songs/Begone Foul Vices.jpg',              lyrics: 'songs/Begone Foul Vices.txt',              tags: ['Introspective', 'Rock'] },
+  { title: 'Code Brown',                     audio: 'songs/Code Brown.mp3',                     cover: 'songs/Code Brown.jpg',                     lyrics: 'songs/Code Brown.txt',                     tags: ['Comedy'] },
+  { title: 'Junky Without A Vice',           audio: 'songs/Junky Without A Vice.mp3',           cover: 'songs/Junky Without A Vice.jpg',           lyrics: 'songs/Junky Without A Vice.txt',           tags: ['Villainess'] },
+  { title: 'Wisdom of the Brick Wall',       audio: 'songs/Wisdom of the Brick Wall.mp3',       cover: 'songs/Wisdom of the Brick Wall.jpg',       lyrics: 'songs/Wisdom of the Brick Wall.txt' },
 ];
 
 const $ = (id) => document.getElementById(id);
@@ -39,29 +45,154 @@ function formatTime(sec) {
   return `${m}:${String(s).padStart(2, '0')}`;
 }
 
+/* ---------- Favorites & hidden songs (per visitor, localStorage) ---------- */
+const songId = (song) => song.audio; // stable even if a title is edited
+
+function loadSet(key) {
+  try {
+    const list = JSON.parse(localStorage.getItem(key));
+    return new Set(Array.isArray(list) ? list : []);
+  } catch {
+    return new Set();
+  }
+}
+function saveSet(key, set) {
+  try { localStorage.setItem(key, JSON.stringify([...set])); } catch {}
+}
+
+const favorites = loadSet('favorites');
+const hiddenSongs = loadSet('hiddenSongs');
+const filters = { favOnly: false, tags: new Set(), showHidden: false };
+
+const isFavorite = (song) => favorites.has(songId(song));
+const isHidden = (song) => hiddenSongs.has(songId(song));
+
+function toggleIn(set, key, storageKey) {
+  if (set.has(key)) set.delete(key);
+  else set.add(key);
+  saveSet(storageKey, set);
+  applyFilters();
+}
+
+// A song is shown in the grid (and is part of the play queue) when it passes every filter.
+function isVisible(i) {
+  const song = SONGS[i];
+  if (isHidden(song) && !filters.showHidden) return false;
+  if (filters.favOnly && !isFavorite(song)) return false;
+  if (filters.tags.size && !(song.tags || []).some((t) => filters.tags.has(t))) return false;
+  return true;
+}
+
+/* ---------- Filter bar ---------- */
+const allTags = [...new Set(SONGS.flatMap((s) => s.tags || []))].sort((a, b) => a.localeCompare(b));
+const tagButtons = new Map(); // tag -> button
+
+function renderFilters() {
+  for (const tag of allTags) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'chip';
+    btn.textContent = tag;
+    btn.addEventListener('click', () => {
+      if (filters.tags.has(tag)) filters.tags.delete(tag);
+      else filters.tags.add(tag);
+      applyFilters();
+    });
+    $('tagChips').appendChild(btn);
+    tagButtons.set(tag, btn);
+  }
+  $('allChip').addEventListener('click', () => {
+    filters.favOnly = false;
+    filters.tags.clear();
+    applyFilters();
+  });
+  $('favChip').addEventListener('click', () => {
+    filters.favOnly = !filters.favOnly;
+    applyFilters();
+  });
+  $('hiddenChip').addEventListener('click', () => {
+    filters.showHidden = !filters.showHidden;
+    applyFilters();
+  });
+}
+
+const setPressed = (btn, on) => btn.setAttribute('aria-pressed', on);
+
+function applyFilters() {
+  const hiddenCount = SONGS.filter(isHidden).length;
+  if (hiddenCount === 0) filters.showHidden = false;
+
+  let shown = 0;
+  SONGS.forEach((song, i) => {
+    const card = cards[i];
+    const fav = isFavorite(song);
+    const hid = isHidden(song);
+    card.hidden = !isVisible(i);
+    if (!card.hidden) shown++;
+    card.classList.toggle('is-hidden', hid);
+
+    const favBtn = card.querySelector('.fav-btn');
+    favBtn.classList.toggle('is-on', fav);
+    setPressed(favBtn, fav);
+    favBtn.title = fav ? 'Remove from favorites' : 'Add to favorites';
+    favBtn.setAttribute('aria-label', `${favBtn.title}: ${song.title}`);
+
+    const hideBtn = card.querySelector('.hide-btn');
+    hideBtn.title = hid ? 'Restore to list' : 'Hide from list';
+    hideBtn.setAttribute('aria-label', `${hideBtn.title}: ${song.title}`);
+  });
+
+  setPressed($('allChip'), !filters.favOnly && filters.tags.size === 0);
+  setPressed($('favChip'), filters.favOnly);
+  tagButtons.forEach((btn, tag) => setPressed(btn, filters.tags.has(tag)));
+  const hiddenChip = $('hiddenChip');
+  hiddenChip.hidden = hiddenCount === 0;
+  hiddenChip.textContent = `Hidden (${hiddenCount})`;
+  setPressed(hiddenChip, filters.showHidden);
+
+  const empty = $('emptyState');
+  empty.hidden = shown > 0;
+  empty.textContent = filters.favOnly && favorites.size === 0
+    ? 'No favorites yet. Tap the heart on a song to add it.'
+    : 'No songs match these filters.';
+}
+
 /* ---------- Song grid ---------- */
 function renderGrid() {
   SONGS.forEach((song, i) => {
-    const card = document.createElement('button');
-    card.type = 'button';
+    const card = document.createElement('div');
     card.className = 'song-card';
     card.innerHTML = `
-      <div class="cover-wrap">
-        <img class="cover" loading="lazy" alt="">
-        <span class="cover-play" aria-hidden="true">
-          <svg class="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-          <svg class="i-pause" viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+      <button type="button" class="card-main">
+        <span class="cover-wrap">
+          <img class="cover" loading="lazy" alt="">
+          <span class="cover-play" aria-hidden="true">
+            <svg class="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            <svg class="i-pause" viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+          </span>
         </span>
-      </div>
-      <div class="song-info">
-        <span class="song-title"></span>
-        <span class="song-duration">--:--</span>
+        <span class="song-info">
+          <span class="song-title"></span>
+          <span class="song-duration">--:--</span>
+        </span>
+      </button>
+      <div class="card-actions">
+        <button type="button" class="card-action fav-btn">
+          <svg viewBox="0 0 24 24"><path d="M12 20.5s-8-4.9-8-10.6A4.4 4.4 0 0 1 12 7.4a4.4 4.4 0 0 1 8 2.5c0 5.7-8 10.6-8 10.6z"/></svg>
+        </button>
+        <button type="button" class="card-action hide-btn">
+          <svg class="i-hide" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/><path d="M4 4l16 16"/></svg>
+          <svg class="i-restore" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
       </div>`;
+    const main = card.querySelector('.card-main');
     card.querySelector('.cover').src = url(song.cover);
     card.querySelector('.cover').alt = `${song.title} cover art`;
     card.querySelector('.song-title').textContent = song.title;
-    card.setAttribute('aria-label', `Play ${song.title}`);
-    card.addEventListener('click', () => (i === current ? togglePlay() : playSong(i)));
+    main.setAttribute('aria-label', `Play ${song.title}`);
+    main.addEventListener('click', () => (i === current ? togglePlay() : playSong(i)));
+    card.querySelector('.fav-btn').addEventListener('click', () => toggleIn(favorites, songId(song), 'favorites'));
+    card.querySelector('.hide-btn').addEventListener('click', () => toggleIn(hiddenSongs, songId(song), 'hiddenSongs'));
 
     // Read the real duration from the file
     const probe = new Audio();
@@ -100,8 +231,18 @@ function playSong(i) {
   updateLyrics();
 }
 
+// Move through the queue (the songs currently visible in the grid), wrapping around.
+function step(dir) {
+  const n = SONGS.length;
+  const base = current !== -1 ? current : dir > 0 ? -1 : n;
+  for (let k = 1; k <= n; k++) {
+    const i = (((base + dir * k) % n) + n) % n;
+    if (isVisible(i)) return playSong(i);
+  }
+}
+
 function togglePlay() {
-  if (current === -1) return playSong(0);
+  if (current === -1) return step(1);
   if (audio.paused) audio.play().catch((err) => showError(`Couldn't play: ${err.message}`));
   else audio.pause();
 }
@@ -216,9 +357,9 @@ function setRangeFill(input) {
 $('playBtn').addEventListener('click', togglePlay);
 $('prevBtn').addEventListener('click', () => {
   if (audio.currentTime > 3) audio.currentTime = 0;
-  else playSong(current - 1);
+  else step(-1);
 });
-$('nextBtn').addEventListener('click', () => playSong(current + 1));
+$('nextBtn').addEventListener('click', () => step(1));
 
 // Auto replay: loop the current track instead of advancing (remembered between visits)
 function setRepeat(on) {
@@ -239,7 +380,7 @@ document.addEventListener('keydown', (e) => {
 
 audio.addEventListener('play', updateUI);
 audio.addEventListener('pause', updateUI);
-audio.addEventListener('ended', () => playSong(current + 1));
+audio.addEventListener('ended', () => step(1));
 audio.addEventListener('error', () => {
   if (current !== -1) showError(`Couldn't load "${SONGS[current].audio}" (error ${audio.error?.code})`);
 });
@@ -277,3 +418,5 @@ try { setRepeat(localStorage.getItem('autoReplay') === '1'); } catch { setRepeat
 setRangeFill(volume);
 setRangeFill(seek);
 renderGrid();
+renderFilters();
+applyFilters();

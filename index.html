@@ -19,7 +19,15 @@
   </header>
 
   <main class="container">
+    <div class="toolbar" role="group" aria-label="Filter songs">
+      <button type="button" id="allChip" class="chip" aria-pressed="true">All</button>
+      <button type="button" id="favChip" class="chip" aria-pressed="false">&#9829; Favorites</button>
+      <span id="tagChips" class="tag-chips"></span>
+      <span class="toolbar-spacer"></span>
+      <button type="button" id="hiddenChip" class="chip chip-muted" aria-pressed="false" title="Show songs you've hidden" hidden>Hidden (0)</button>
+    </div>
     <div id="songGrid" class="song-grid"></div>
+    <p id="emptyState" class="empty-state" hidden></p>
   </main>
 
   <aside id="lyricsPanel" class="lyrics-panel" aria-label="Lyrics" hidden>
