@@ -25,6 +25,7 @@ const SONGS = [
   { title: 'Junky Without A Vice',           audio: 'songs/Junky Without A Vice.mp3',           cover: 'songs/Junky Without A Vice.jpg',           lyrics: 'songs/Junky Without A Vice.txt',           tags: ['Villainess'] },
   { title: 'Wisdom of the Brick Wall',       audio: 'songs/Wisdom of the Brick Wall.mp3',       cover: 'songs/Wisdom of the Brick Wall.jpg',       lyrics: 'songs/Wisdom of the Brick Wall.txt' },
   { title: 'Destroy All Reasoning',          audio: 'songs/Destroy All Reasoning.mp3',          cover: 'songs/Destroy All Reasoning.jpg',          lyrics: 'songs/Destroy All Reasoning.txt' },
+  { title: 'Depression of the Joyous Heart', audio: 'songs/Depression of the Joyous Heart.mp3', cover: 'songs/Depression of the Joyous Heart.jpg' },
 ];
 
 const $ = (id) => document.getElementById(id);
