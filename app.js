@@ -15,17 +15,19 @@
  * Favorites and hidden songs are per visitor, saved in their browser (localStorage).
  */
 const SONGS = [
-  { title: "Cute Villainess's Fiery Anthem", audio: "songs/Cute Villainess's Fiery Anthem.mp3", cover: "songs/Cute Villainess's Fiery Anthem.png", lyrics: "songs/Cute Villainess's Fiery Anthem.txt", tags: ['Villainess', 'Comedy'] },
-  { title: 'Degenerate Grace',               audio: 'songs/Degenerate Grace.mp3',               cover: 'songs/Degenerate Grace.jpg',               lyrics: 'songs/Degenerate Grace.txt',               tags: ['Electronic'] },
-  { title: 'Vicious Murlocks',               audio: 'songs/Vicious Murlocks.mp3',               cover: 'songs/Vicious Murlocks.jpg' },
-  { title: 'Bow Before Your Queen',          audio: 'songs/Bow Before Your Queen.mp3',          cover: 'songs/Bow Before Your Queen.jpg',          lyrics: 'songs/Bow Before Your Queen.txt',          tags: ['Villainess', 'Japanese'] },
+  { title: "Cute Villainess's Fiery Anthem", audio: "songs/Cute Villainess's Fiery Anthem.mp3", cover: "songs/Cute Villainess's Fiery Anthem.png", lyrics: "songs/Cute Villainess's Fiery Anthem.txt", tags: ['Villainess', 'Comedy', 'Intense'] },
+  { title: 'Degenerate Grace',               audio: 'songs/Degenerate Grace.mp3',               cover: 'songs/Degenerate Grace.jpg',               lyrics: 'songs/Degenerate Grace.txt',               tags: ['Electronic', 'Introspective'] },
+  { title: 'Vicious Murlocks',               audio: 'songs/Vicious Murlocks.mp3',               cover: 'songs/Vicious Murlocks.jpg',                                                                   tags: ['Intense', 'Electronic', 'Instrumental'] },
+  { title: 'Bow Before Your Queen',          audio: 'songs/Bow Before Your Queen.mp3',          cover: 'songs/Bow Before Your Queen.jpg',          lyrics: 'songs/Bow Before Your Queen.txt',          tags: ['Villainess', 'Intense'] },
   { title: 'Vibe Monster',                   audio: 'songs/Vibe Monster.mp3',                   cover: 'songs/Vibe Monster.jpg',                   lyrics: 'songs/Vibe Monster.txt',                   tags: ['Introspective'] },
   { title: 'Begone Foul Vices',              audio: 'songs/Begone Foul Vices.mp3',              cover: 'songs/Begone Foul Vices.jpg',              lyrics: 'songs/Begone Foul Vices.txt',              tags: ['Introspective', 'Rock'] },
   { title: 'Code Brown',                     audio: 'songs/Code Brown.mp3',                     cover: 'songs/Code Brown.jpg',                     lyrics: 'songs/Code Brown.txt',                     tags: ['Comedy'] },
-  { title: 'Junky Without A Vice',           audio: 'songs/Junky Without A Vice.mp3',           cover: 'songs/Junky Without A Vice.jpg',           lyrics: 'songs/Junky Without A Vice.txt',           tags: ['Villainess'] },
+  { title: 'Junky Without A Vice',           audio: 'songs/Junky Without A Vice.mp3',           cover: 'songs/Junky Without A Vice.jpg',           lyrics: 'songs/Junky Without A Vice.txt',           tags: ['Villainess', 'Bitchy'] },
   { title: 'Wisdom of the Brick Wall',       audio: 'songs/Wisdom of the Brick Wall.mp3',       cover: 'songs/Wisdom of the Brick Wall.jpg',       lyrics: 'songs/Wisdom of the Brick Wall.txt' },
-  { title: 'Destroy All Reasoning',          audio: 'songs/Destroy All Reasoning.mp3',          cover: 'songs/Destroy All Reasoning.jpg',          lyrics: 'songs/Destroy All Reasoning.txt' },
-  { title: 'Depression of the Joyous Heart', audio: 'songs/Depression of the Joyous Heart.mp3', cover: 'songs/Depression of the Joyous Heart.jpg' },
+  { title: 'Destroy All Reasoning',          audio: 'songs/Destroy All Reasoning.mp3',          cover: 'songs/Destroy All Reasoning.jpg',          lyrics: 'songs/Destroy All Reasoning.txt',          tags: ['Intense', 'Rock'] },
+  { title: 'Depression of the Joyous Heart', audio: 'songs/Depression of the Joyous Heart.mp3', cover: 'songs/Depression of the Joyous Heart.jpg',                                                     tags: ['Sombre', 'Instrumental'] },
+  { title: 'Glupp Glupp',                    audio: 'songs/Glupp Glupp.mp3',                    cover: 'songs/Glupp Glupp.jpg',                                                                        tags: ['Instrumental', 'Intense', 'Introspective'] },
+  { title: 'Salty Ego',                      audio: 'songs/Salty Ego.mp3',                      cover: 'songs/Salty Ego.jpg',                      lyrics: 'songs/Salty Ego.txt' },
 ];
 
 const $ = (id) => document.getElementById(id);
