@@ -28,6 +28,7 @@ const SONGS = [
   { title: 'Depression of the Joyous Heart', audio: 'songs/Depression of the Joyous Heart.mp3', cover: 'songs/Depression of the Joyous Heart.jpg',                                                     tags: ['Sombre', 'Instrumental'] },
   { title: 'Glupp Glupp',                    audio: 'songs/Glupp Glupp.mp3',                    cover: 'songs/Glupp Glupp.jpg',                                                                        tags: ['Instrumental', 'Intense', 'Introspective'] },
   { title: 'Salty Ego',                      audio: 'songs/Salty Ego.mp3',                      cover: 'songs/Salty Ego.jpg',                      lyrics: 'songs/Salty Ego.txt' },
+  { title: 'More High',                      audio: 'songs/More High.mp3',                      cover: 'songs/More High.jpg',                      lyrics: 'songs/More High.txt' },
 ];
 
 const $ = (id) => document.getElementById(id);
