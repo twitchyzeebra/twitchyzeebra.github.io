@@ -30,6 +30,7 @@ const SONGS = [
   { title: 'Salty Ego',                      audio: 'songs/Salty Ego.mp3',                      cover: 'songs/Salty Ego.jpg',                      lyrics: 'songs/Salty Ego.txt' },
   { title: 'More High',                      audio: 'songs/More High.mp3',                      cover: 'songs/More High.jpg',                      lyrics: 'songs/More High.txt' },
   { title: 'Recursive Self-Sustainance',     audio: 'songs/Recursive Self-Sustainance.mp3',     cover: 'songs/Recursive Self-Sustainance.jpg',     lyrics: 'songs/Recursive Self-Sustainance.txt' },
+  { title: "Delusha's Sea Of Reality",       audio: "songs/Delusha's Sea Of Reality.mp3",       cover: "songs/Delusha's Sea Of Reality.jpg",       lyrics: "songs/Delusha's Sea Of Reality.txt" },
 ];
 
 const $ = (id) => document.getElementById(id);
