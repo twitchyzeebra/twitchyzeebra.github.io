@@ -33,6 +33,7 @@ const SONGS = [
   { title: "Delusha's Sea Of Reality",       audio: "songs/Delusha's Sea Of Reality.mp3",       cover: "songs/Delusha's Sea Of Reality.jpg",       lyrics: "songs/Delusha's Sea Of Reality.txt" },
   { title: 'Radiance of the Joyous Heart',   audio: 'songs/Radiance of the Joyous Heart.mp3',   cover: 'songs/Radiance of the Joyous Heart.jpg' },
   { title: 'Overstimulated Bitch',           audio: 'songs/Overstimulated Bitch.mp3',           cover: 'songs/Overstimulated Bitch.jpg',           lyrics: 'songs/Overstimulated Bitch.txt' },
+  { title: "I'm Stupid AF and a Bitch",      audio: "songs/I'm Stupid AF and a Bitch.mp3",      cover: "songs/I'm Stupid AF and a Bitch.jpg",      lyrics: "songs/I'm Stupid AF and a Bitch.txt" },
 ];
 
 const $ = (id) => document.getElementById(id);
