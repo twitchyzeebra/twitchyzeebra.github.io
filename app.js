@@ -34,6 +34,7 @@ const SONGS = [
   { title: 'Radiance of the Joyous Heart',   audio: 'songs/Radiance of the Joyous Heart.mp3',   cover: 'songs/Radiance of the Joyous Heart.jpg' },
   { title: 'Overstimulated Bitch',           audio: 'songs/Overstimulated Bitch.mp3',           cover: 'songs/Overstimulated Bitch.jpg',           lyrics: 'songs/Overstimulated Bitch.txt' },
   { title: "I'm Stupid AF and a Bitch",      audio: "songs/I'm Stupid AF and a Bitch.mp3",      cover: "songs/I'm Stupid AF and a Bitch.jpg",      lyrics: "songs/I'm Stupid AF and a Bitch.txt" },
+  { title: 'Slap Them Bitches',              audio: 'songs/Slap Them Bitches.mp3',              cover: 'songs/Slap Them Bitches.jpg',              lyrics: 'songs/Slap Them Bitches.txt' },
 ];
 
 const $ = (id) => document.getElementById(id);
