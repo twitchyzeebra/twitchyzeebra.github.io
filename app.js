@@ -36,6 +36,7 @@ const SONGS = [
   { title: "I'm Stupid AF and a Bitch",      audio: "songs/I'm Stupid AF and a Bitch.mp3",      cover: "songs/I'm Stupid AF and a Bitch.jpg",      lyrics: "songs/I'm Stupid AF and a Bitch.txt" },
   { title: 'Slap Them Bitches',              audio: 'songs/Slap Them Bitches.mp3',              cover: 'songs/Slap Them Bitches.jpg',              lyrics: 'songs/Slap Them Bitches.txt' },
   { title: 'Maximize Delusha',               audio: 'songs/Maximize Delusha.mp3',               cover: 'songs/Maximize Delusha.jpg',               lyrics: 'songs/Maximize Delusha.txt' },
+  { title: 'Shit Lullaby Rap',               audio: 'songs/Shit Lullaby Rap.mp3',               cover: 'songs/Shit Lullaby Rap.jpg',               lyrics: 'songs/Shit Lullaby Rap.txt' },
 ];
 
 const $ = (id) => document.getElementById(id);
