@@ -37,6 +37,7 @@ const SONGS = [
   { title: 'Slap Them Bitches',              audio: 'songs/Slap Them Bitches.mp3',              cover: 'songs/Slap Them Bitches.jpg',              lyrics: 'songs/Slap Them Bitches.txt' },
   { title: 'Maximize Delusha',               audio: 'songs/Maximize Delusha.mp3',               cover: 'songs/Maximize Delusha.jpg',               lyrics: 'songs/Maximize Delusha.txt' },
   { title: 'Shit Lullaby Rap',               audio: 'songs/Shit Lullaby Rap.mp3',               cover: 'songs/Shit Lullaby Rap.jpg',               lyrics: 'songs/Shit Lullaby Rap.txt' },
+  { title: 'Contagious Misery',              audio: 'songs/Contagious Misery.mp3',              cover: 'songs/Contagious Misery.jpg' },
 ];
 
 const $ = (id) => document.getElementById(id);
