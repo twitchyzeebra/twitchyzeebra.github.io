@@ -38,6 +38,7 @@ const SONGS = [
   { title: 'Maximize Delusha',               audio: 'songs/Maximize Delusha.mp3',               cover: 'songs/Maximize Delusha.jpg',               lyrics: 'songs/Maximize Delusha.txt' },
   { title: 'Shit Lullaby Rap',               audio: 'songs/Shit Lullaby Rap.mp3',               cover: 'songs/Shit Lullaby Rap.jpg',               lyrics: 'songs/Shit Lullaby Rap.txt' },
   { title: 'Contagious Misery',              audio: 'songs/Contagious Misery.mp3',              cover: 'songs/Contagious Misery.jpg' },
+  { title: 'Twisted Joy',                    audio: 'songs/Twisted Joy.mp3',                    cover: 'songs/Twisted Joy.jpg' },
 ];
 
 const $ = (id) => document.getElementById(id);
