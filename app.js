@@ -41,6 +41,7 @@ const SONGS = [
   { title: 'Twisted Joy',                           audio: 'songs/Twisted Joy.mp3',                           cover: 'songs/Twisted Joy.jpg' },
   { title: 'Escaping the Barbieland Social Script', audio: 'songs/Escaping the Barbieland Social Script.mp3', cover: 'songs/Escaping the Barbieland Social Script.jpg', lyrics: 'songs/Escaping the Barbieland Social Script.txt' },
   { title: 'Rich Evil',                             audio: 'songs/Rich Evil.mp3',                             cover: 'songs/Rich Evil.jpg',                             lyrics: 'songs/Rich Evil.txt' },
+  { title: 'Bruised Heart',                         audio: 'songs/Bruised Heart.mp3',                         cover: 'songs/Bruised Heart.jpg' },
 ];
 
 const $ = (id) => document.getElementById(id);
