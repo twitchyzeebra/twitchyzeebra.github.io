@@ -42,6 +42,7 @@ const SONGS = [
   { title: 'Escaping the Barbieland Social Script', audio: 'songs/Escaping the Barbieland Social Script.mp3', cover: 'songs/Escaping the Barbieland Social Script.jpg', lyrics: 'songs/Escaping the Barbieland Social Script.txt' },
   { title: 'Rich Evil',                             audio: 'songs/Rich Evil.mp3',                             cover: 'songs/Rich Evil.jpg',                             lyrics: 'songs/Rich Evil.txt' },
   { title: 'Bruised Heart',                         audio: 'songs/Bruised Heart.mp3',                         cover: 'songs/Bruised Heart.jpg' },
+  { title: 'Staying Awake Through The Night',       audio: 'songs/Staying Awake Through The Night.mp3',       cover: 'songs/Staying Awake Through The Night.jpg',       lyrics: 'songs/Staying Awake Through The Night.txt' },
 ];
 
 const $ = (id) => document.getElementById(id);
