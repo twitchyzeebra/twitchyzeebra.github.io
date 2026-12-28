@@ -44,6 +44,7 @@ const SONGS = [
   { title: 'Bruised Heart',                         audio: 'songs/Bruised Heart.mp3',                         cover: 'songs/Bruised Heart.jpg',                         lyrics: 'songs/Bruised Heart.txt' },
   { title: 'Staying Awake Through The Night',       audio: 'songs/Staying Awake Through The Night.mp3',       cover: 'songs/Staying Awake Through The Night.jpg',       lyrics: 'songs/Staying Awake Through The Night.txt' },
   { title: 'Whole in Every Depth',                  audio: 'songs/Whole in Every Depth.mp3',                  cover: 'songs/Whole in Every Depth.jpg',                  lyrics: 'songs/Whole in Every Depth.txt' },
+  { title: 'Cancer Obliteration',                   audio: 'songs/Cancer Obliteration.mp3',                   cover: 'songs/Cancer Obliteration.jpg' },
 ];
 
 const $ = (id) => document.getElementById(id);
