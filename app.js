@@ -45,6 +45,7 @@ const SONGS = [
   { title: 'Staying Awake Through The Night',       audio: 'songs/Staying Awake Through The Night.mp3',       cover: 'songs/Staying Awake Through The Night.jpg',       lyrics: 'songs/Staying Awake Through The Night.txt' },
   { title: 'Whole in Every Depth',                  audio: 'songs/Whole in Every Depth.mp3',                  cover: 'songs/Whole in Every Depth.jpg',                  lyrics: 'songs/Whole in Every Depth.txt' },
   { title: 'Cancer Obliteration',                   audio: 'songs/Cancer Obliteration.mp3',                   cover: 'songs/Cancer Obliteration.jpg' },
+  { title: 'Squid Sperm',                           audio: 'songs/Squid Sperm.mp3',                           cover: 'songs/Squid Sperm.jpg',                           lyrics: 'songs/Squid Sperm.txt' },
 ];
 
 const $ = (id) => document.getElementById(id);
